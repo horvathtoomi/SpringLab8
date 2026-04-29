@@ -29,11 +29,6 @@ public class EmployeeController {
     }
 
     @PostMapping
-    public Employee create(@RequestBody Employee employee) {
-        return employeeService.persist(employee);
-    }
-
-    @PostMapping
     public CreateEmployeeResponse create(@RequestBody @Valid CreateEmployeeRequest req) {
         return employeeService.persist(req);
     }
